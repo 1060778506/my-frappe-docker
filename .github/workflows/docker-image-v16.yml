@@ -6,11 +6,11 @@ on:
   workflow_dispatch:
 
 env:
-  frappe_version: v16.67.0          # https://github.com/frappe/frappe/tags
-  erpnext_version: v16.64.0         # https://github.com/frappe/erpnext/tags
-  hrms_version: v16.61.0            # https://github.com/frappe/hrms/tags
-  crm_version: v16.9.0              # https://github.com/frappe/crm/tags
-  insights_version: v3.52.1         # https://github.com/frappe/insights/tags
+  frappe_version: v16.68.0          # https://github.com/frappe/frappe/tags
+  erpnext_version: v16.64.1         # https://github.com/frappe/erpnext/tags
+  hrms_version: v16.62.0            # https://github.com/frappe/hrms/tags
+  crm_version: v16.10.0              # https://github.com/frappe/crm/tags
+  insights_version: v3.52.2         # https://github.com/frappe/insights/tags
 
   fengjing_version: develop         # https://github.com/1060778506/fengjing_app/branches
 
@@ -20,7 +20,7 @@ env:
   print_designer_version: v1.6.7    # https://github.com/frappe/print_designer/tags
   builder_version: v1.40.1          # https://github.com/frappe/builder/tags
   wiki_version: master              # https://github.com/frappe/wiki/branches
-  raven_version: v3.2.0             # https://github.com/frappe/raven/releases
+  raven_version: v3.3.0             # https://github.com/frappe/raven/releases
 
   crispy_print_version: v0.2.0-rc.1 # https://github.com/agatho-daemon/crispy_print/tags
 
@@ -637,6 +637,9 @@ jobs:
           sbom: false
           secret-files: |
             apps_json=official_repo/apps.json
+
+          labels: |
+            io.fengjing.actions.build=${{ github.repository }}/${{ github.run_id }}/${{ github.run_attempt }}/${{ github.sha }}
 
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/16-neizhang:latest
